@@ -19,6 +19,6 @@ class MainActivity : AppCompatActivity() {
 
         binding.listMahasiswa.layoutManager = LinearLayoutManager(this)
         binding.listMahasiswa.setHasFixedSize(true)
-        binding.listMahasiswa.adapter // = MahasiswaAdapter()
+        binding.listMahasiswa.adapter  = MahasiswaAdapter()
     }
 }
