@@ -5,5 +5,7 @@ data class Mahasiswa(
     val nrp: String,
     val program: String,
     val photo: Int,
-    val about: String){
+    val about: String,
+    val experience: String,
+    val courses: String){
 }

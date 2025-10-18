@@ -19,6 +19,7 @@ class MahasiswaAdapter() : RecyclerView.Adapter<MahasiswaAdapter.DataViewHolder>
         holder: DataViewHolder,
         position: Int
     ) {
+        //variabel global biar ga repot
         val mahasiswa = MahasiswaData.mahasiswa[position]
 
         holder.binding.txtNama.text = mahasiswa.name
@@ -33,9 +34,11 @@ class MahasiswaAdapter() : RecyclerView.Adapter<MahasiswaAdapter.DataViewHolder>
 
             intent.putExtra("name", mahasiswa.name)
             intent.putExtra("nrp", mahasiswa.nrp)
-            // intent.putExtra("program", mahasiswa.program)
+            intent.putExtra("program", mahasiswa.program)
             intent.putExtra("photo", mahasiswa.photo)
             intent.putExtra("about", mahasiswa.about)
+            intent.putExtra("experience", mahasiswa.experience)
+            intent.putExtra("courses", mahasiswa.courses)
 
             context.startActivity(intent)
         }
