@@ -5,50 +5,45 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.projectuts.databinding.DataCardBinding
+import com.squareup.picasso.Picasso
 
-class MahasiswaAdapter() : RecyclerView.Adapter<MahasiswaAdapter.DataViewHolder>(){
+class MahasiswaAdapter(
+    private val students: ArrayList<Mahasiswa>
+) : RecyclerView.Adapter<MahasiswaAdapter.DataViewHolder>() {
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): DataViewHolder {
-        val binding = DataCardBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = DataCardBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
         return DataViewHolder(binding)
     }
 
-    override fun onBindViewHolder(
-        holder: DataViewHolder,
-        position: Int
-    ) {
-        //variabel global biar ga repot
-        val mahasiswa = MahasiswaData.mahasiswa[position]
+    override fun onBindViewHolder(holder: DataViewHolder, position: Int) {
+        val mahasiswa = students[position]
 
         holder.binding.txtNama.text = mahasiswa.name
         holder.binding.nrpMahasiswa.text = mahasiswa.nrp
         holder.binding.prodiMahasiswa.text = mahasiswa.program
-        holder.binding.imgMahasiswa.setImageResource(mahasiswa.photo)
 
-        //waktu card diclick pindah halaman
+        //load image dari URL
+        Picasso.get().load(mahasiswa.photo_url).into(holder.binding.imgMahasiswa)
+
         holder.itemView.setOnClickListener {
             val context = holder.itemView.context
             val intent = Intent(context, DetailMahasiswa::class.java)
 
-            intent.putExtra("name", mahasiswa.name)
             intent.putExtra("nrp", mahasiswa.nrp)
-            intent.putExtra("program", mahasiswa.program)
-            intent.putExtra("photo", mahasiswa.photo)
-            intent.putExtra("about", mahasiswa.about)
-            intent.putExtra("experience", mahasiswa.experience)
-            intent.putExtra("courses", mahasiswa.courses)
-
             context.startActivity(intent)
         }
     }
 
-    override fun getItemCount(): Int {
-        return MahasiswaData.mahasiswa.size
-    }
+    override fun getItemCount(): Int = students.size
 
-
-    class DataViewHolder(val binding: DataCardBinding):
+    class DataViewHolder(val binding: DataCardBinding) :
         RecyclerView.ViewHolder(binding.root)
 }
